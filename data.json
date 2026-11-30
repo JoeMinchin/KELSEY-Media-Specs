@@ -386,11 +386,15 @@
       "Double page spread": [
         [
           "Size",
-          "420 × 270 mm"
+          "400 × 270 mm"
         ],
         [
-          "Basis",
-          "Provisional estimate: two page widths plus 20 mm spread allowance; confirm with Production"
+          "Trim",
+          "400 × 270 mm"
+        ],
+        [
+          "Bleed",
+          "406 × 276 mm"
         ]
       ]
     },
