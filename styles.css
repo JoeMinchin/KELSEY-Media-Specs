@@ -782,3 +782,102 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 
 /* Align the two landing-page titles despite different description wrapping */
 .choice-desc{min-height:42px}
+
+
+/* Landing page: pin both headings and descriptions to identical positions */
+@media (min-width:651px){
+  .choice{position:relative}
+  .choice-title{
+    position:absolute;
+    left:clamp(25px,5vw,76px);
+    bottom:clamp(150px,19vh,220px);
+    margin:0!important;
+    line-height:1!important;
+  }
+  .choice-desc{
+    position:absolute;
+    left:clamp(25px,5vw,76px);
+    bottom:clamp(91px,11.5vh,136px);
+    min-height:42px;
+    margin:0!important;
+    max-width:390px;
+  }
+  .choice-action{
+    position:absolute;
+    left:clamp(25px,5vw,76px);
+    right:clamp(25px,5vw,76px);
+    bottom:clamp(25px,5vw,76px);
+    width:auto;
+    margin:0!important;
+  }
+}
+
+/* Desktop monitor: true 16:9 screen, balanced frame and tidy webpage layout */
+#digitalPage .device-preview-desktop{width:min(100%,380px);flex:0 1 380px}
+#digitalPage .device-shell.device-desktop{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  padding:6px;
+  border:5px solid #202a23;
+  border-radius:10px 10px 4px 4px;
+  box-shadow:0 7px 18px #17251b20;
+}
+#digitalPage .device-shell.device-desktop .device-screen{
+  width:100%;
+  height:100%;
+  border-radius:2px;
+}
+#digitalPage .device-shell.device-desktop .device-page{
+  box-sizing:border-box;
+  height:calc(100% - 13px);
+  padding:7px;
+}
+#digitalPage .device-shell.device-desktop .desktop-stand{
+  height:16px;
+  width:48px;
+  margin:0 auto;
+}
+#digitalPage .device-shell.device-desktop .desktop-stand:after{
+  width:86px;
+  height:5px;
+}
+#digitalPage .device-shell.device-desktop .placement-unit{
+  min-width:0;
+  max-width:100%;
+  min-height:0;
+  max-height:none!important;
+  height:auto;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  aspect-ratio:var(--placement-ratio);
+  padding:2px 3px;
+  border:1px solid #477e52;
+  border-radius:1px;
+  overflow:hidden;
+}
+#digitalPage .device-shell.device-desktop .placement-unit .placement-name{
+  font-size:clamp(5px,.55vw,7px);
+}
+#digitalPage .device-shell.device-desktop .placement-unit b{
+  font-size:clamp(5px,.5vw,6px);
+}
+#digitalPage .device-shell.device-desktop .placement-leaderboard{width:75%}
+#digitalPage .device-shell.device-desktop .placement-billboard{width:100%}
+#digitalPage .device-shell.device-desktop .placement-mpu{width:100%}
+#digitalPage .device-shell.device-desktop .placement-double-mpu{width:70%}
+#digitalPage .device-shell.device-desktop .placement-mobile-banner{width:100%}
+#digitalPage .device-shell.device-desktop .desktop-top-ads{
+  max-height:100%;
+  overflow:hidden;
+  gap:4px;
+}
+#digitalPage .device-shell.device-desktop .mock-site-content{
+  min-height:0;
+  grid-template-columns:minmax(0,1fr) 31%;
+  gap:7px;
+  overflow:hidden;
+}
+@media(max-width:760px){
+  #digitalPage .device-preview-desktop{max-width:320px}
+}
