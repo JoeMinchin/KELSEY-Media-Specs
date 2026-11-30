@@ -764,3 +764,17 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 
 /* Publication trim label: use dark green text on the pale green accordion row */
 #printPage .accordion-trigger .item-meta{color:#173d22!important;font-weight:700!important}
+
+
+/* Desktop preview: a clearer monitor viewport with room for true-ratio advert placements */
+#digitalPage .device-preview-desktop{width:min(100%,360px);flex:0 1 360px}
+#digitalPage .device-shell.device-desktop{height:196px;border-radius:9px 9px 3px 3px}
+#digitalPage .device-page{height:calc(100% - 13px);padding:7px}
+#digitalPage .desktop-top-ads{gap:4px}
+#digitalPage .mock-site-content{grid-template-columns:minmax(0,1fr) 31%;gap:7px}
+#digitalPage .placement-unit{min-width:0;max-width:100%;height:auto;flex-shrink:0;aspect-ratio:var(--placement-ratio)}
+#digitalPage .placement-leaderboard{width:75%}
+#digitalPage .placement-billboard{width:100%}
+#digitalPage .placement-mpu{width:100%}
+#digitalPage .placement-double-mpu{width:70%}
+#digitalPage .placement-mobile-banner{width:100%}
