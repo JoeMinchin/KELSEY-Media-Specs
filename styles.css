@@ -778,3 +778,7 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 #digitalPage .placement-mpu{width:100%}
 #digitalPage .placement-double-mpu{width:70%}
 #digitalPage .placement-mobile-banner{width:100%}
+
+
+/* Align the two landing-page titles despite different description wrapping */
+.choice-desc{min-height:42px}
