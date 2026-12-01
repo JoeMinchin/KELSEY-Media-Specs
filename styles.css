@@ -1426,3 +1426,47 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 .print-diagram-page span{font:800 clamp(12px,1.2vw,17px) Manrope,sans-serif}
 .print-diagram-page small{font-size:9px;letter-spacing:1px;color:#617469}
 .print-dps-gutter{position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:#7c8c80;pointer-events:none}
+
+/* DIGITAL — compact example asset gallery, with contextual hover previews */
+#digitalPage .digital-detail{display:block!important;padding:12px 17px 18px!important}
+#digitalPage .digital-asset-gallery{margin:0 0 14px}
+#digitalPage .digital-asset-heading{font:800 11px Manrope,sans-serif;letter-spacing:1.5px;color:#254f31;margin:0 0 12px}
+#digitalPage .digital-asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#digitalPage .digital-asset-card{position:relative;min-width:0;border:1px solid #dce7de;border-radius:7px;background:#fff;padding:10px 10px 8px;cursor:default;outline:none;transition:border-color .16s,box-shadow .16s}
+#digitalPage .digital-asset-card:hover,#digitalPage .digital-asset-card:focus{border-color:#75ad80;box-shadow:0 4px 16px #1b2b2114;z-index:3}
+#digitalPage .digital-asset-name{font-size:12px;font-weight:700;color:#263c2c;margin-bottom:8px}
+#digitalPage .digital-asset-art{height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;background:linear-gradient(115deg,#f1c18e,#a5a5a0 50%,#29485c);color:white;text-align:center;position:relative;padding:6px}
+#digitalPage .digital-asset-art.wide{height:58px}
+#digitalPage .digital-asset-art.landscape{height:68px}
+#digitalPage .digital-asset-art.square{height:76px}
+#digitalPage .digital-asset-art.portrait{height:88px;width:64%;margin:0 auto}
+#digitalPage .digital-asset-art span{font:600 11px Manrope,sans-serif}
+#digitalPage .digital-asset-art b{font:500 10px "DM Sans",sans-serif}
+#digitalPage .digital-asset-art i{position:absolute;right:7px;bottom:6px;font:700 7px "DM Sans";font-style:normal;letter-spacing:1px;background:#24495d;padding:4px 7px}
+#digitalPage .digital-asset-meta{display:flex;justify-content:space-between;gap:6px;margin-top:7px;font-size:9px;color:#77867b}
+#digitalPage .asset-screen-preview{display:none;position:absolute;left:calc(100% + 10px);top:0;width:min(390px,42vw);padding:12px;background:#f0f5f1;border:1px solid #cdddcf;border-radius:9px;box-shadow:0 12px 30px #13251a26;z-index:10;pointer-events:none}
+#digitalPage .digital-asset-card:nth-child(n+3) .asset-screen-preview{left:auto;right:calc(100% + 10px)}
+#digitalPage .digital-asset-card:hover .asset-screen-preview,#digitalPage .digital-asset-card:focus .asset-screen-preview{display:block}
+#digitalPage .asset-screen-window{border:3px solid #26382d;border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 4px 10px #1b2b211c}
+#digitalPage .asset-screen-top{height:17px;background:#e9efea;display:flex;align-items:center;gap:4px;padding:0 7px}
+#digitalPage .asset-screen-top i{width:5px;height:5px;border-radius:50%;background:#9cad9f}
+#digitalPage .asset-screen-page{padding:9px;min-height:150px}
+#digitalPage .asset-screen-header{height:13px;background:#294536;margin-bottom:10px}
+#digitalPage .asset-screen-body{display:grid;grid-template-columns:1fr 36%;gap:9px;min-height:110px}
+#digitalPage .asset-screen-copy{background:repeating-linear-gradient(to bottom,#e5ece6 0 6px,transparent 6px 11px)}
+#digitalPage .asset-screen-ad{aspect-ratio:var(--asset-ratio);max-height:110px;min-height:35px;background:linear-gradient(130deg,#f1c18e,#a5a5a0 55%,#29485c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px;overflow:hidden}
+#digitalPage .asset-screen-ad b{font:700 11px Manrope,sans-serif}
+#digitalPage .asset-screen-ad span{font:500 9px "DM Sans",sans-serif}
+#digitalPage .asset-screen-ad small{font-size:7px;letter-spacing:1px;margin-top:4px}
+#digitalPage .asset-screen-caption{text-align:center;font-size:8px;letter-spacing:1.2px;color:#526b59;margin-top:8px}
+#digitalPage .digital-asset-hint{font-size:10px;color:#748279;margin:8px 0 0}
+#digitalPage .digital-asset-guidance{border:1px solid #dce7de;background:#f7faf7;border-radius:7px;padding:13px 15px;display:flex;flex-direction:column;gap:5px}
+#digitalPage .digital-asset-guidance strong{font:700 13px Manrope,sans-serif;color:#294333}
+#digitalPage .digital-asset-guidance span{font-size:11px;line-height:1.55;color:#647469}
+#digitalPage .digital-copy{font-size:11px;line-height:1.65;padding-top:4px}
+@media(max-width:900px){#digitalPage .digital-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#digitalPage .asset-screen-preview{width:300px}}
+@media(max-width:650px){
+ #digitalPage .digital-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #digitalPage .asset-screen-preview{left:0!important;right:0!important;top:calc(100% + 6px);width:calc(100vw - 72px);max-width:340px}
+ #digitalPage .digital-asset-card:nth-child(n+3) .asset-screen-preview{left:0;right:auto}
+}
