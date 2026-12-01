@@ -1011,3 +1011,91 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
   .choice-desc{white-space:normal;min-height:0}
   .choice-title{white-space:nowrap}
 }
+
+
+/* Landing page typography: consistent title-to-description spacing, remove divider */
+@media (min-width:651px){
+  .choice-title{
+    bottom:clamp(150px,18vh,190px)!important;
+    line-height:1!important;
+  }
+  .choice-desc{
+    bottom:clamp(88px,11vh,120px)!important;
+    min-height:0!important;
+    margin:0!important;
+    line-height:1.35!important;
+    white-space:nowrap;
+  }
+  .choice-action{
+    border-top:0!important;
+    padding-top:0!important;
+    margin-top:0!important;
+  }
+}
+
+/* Mobile preview: narrow, rounded handset with a true portrait screen */
+#digitalPage .device-preview-mobile{width:90px!important;flex:0 0 90px!important}
+#digitalPage .device-preview-mobile .device-shell.device-mobile{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:76px!important;
+  height:auto!important;
+  aspect-ratio:9/19!important;
+  padding:2px!important;
+  border:1.5px solid #26352b!important;
+  border-radius:12px!important;
+  background:#26352b!important;
+  box-shadow:0 2px 7px #17251b16!important;
+  overflow:hidden!important;
+}
+#digitalPage .device-preview-mobile .device-screen.mobile-screen{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:12px 3px 4px!important;
+  border-radius:9px!important;
+  background:#f4f7f4!important;
+  overflow:hidden!important;
+}
+#digitalPage .device-preview-mobile .device-status{
+  top:4px!important;
+  width:18px!important;
+  height:2.5px!important;
+  border-radius:4px!important;
+  background:#66736a!important;
+}
+#digitalPage .device-preview-mobile .mobile-page{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  padding:3px 2px!important;
+  background:#fff!important;
+  overflow:hidden!important;
+}
+#digitalPage .device-preview-mobile .mobile-site-header{
+  height:6px!important;
+  margin-bottom:3px!important;
+}
+#digitalPage .device-preview-mobile .mobile-site-content{
+  height:25px!important;
+  margin:4px 0!important;
+}
+#digitalPage .device-preview-mobile .mobile-top-ads,
+#digitalPage .device-preview-mobile .mobile-in-content-ads{
+  gap:3px!important;
+}
+#digitalPage .device-preview-mobile .placement-unit{
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+  flex-shrink:0!important;
+  aspect-ratio:var(--placement-ratio)!important;
+  padding:1px!important;
+}
+#digitalPage .device-preview-mobile .placement-unit .placement-name,
+#digitalPage .device-preview-mobile .placement-unit b{
+  font-size:4.5px!important;
+  line-height:1!important;
+}
