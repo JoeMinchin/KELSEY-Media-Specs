@@ -1419,3 +1419,10 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
  .print-format-layout{grid-template-columns:minmax(0,1fr);gap:14px}
  .print-diagram{min-height:280px;padding:18px 12px}
 }
+
+/* DPS diagram: two complete trim pages inside one continuous outer bleed frame */
+.print-diagram-spread{position:relative;display:flex;width:min(100%,500px);aspect-ratio:406/276;padding:6px;background:#dcebdd;border:1px solid #9fbea5;align-items:stretch;box-sizing:border-box}
+.print-diagram-page{box-sizing:border-box;flex:1 1 50%;min-width:0;background:#fff;border:1.5px solid #415d49;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#1b3324;position:relative}
+.print-diagram-page span{font:800 clamp(12px,1.2vw,17px) Manrope,sans-serif}
+.print-diagram-page small{font-size:9px;letter-spacing:1px;color:#617469}
+.print-dps-gutter{position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:#7c8c80;pointer-events:none}
