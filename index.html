@@ -6,7 +6,7 @@
 <title>Kelsey Media | Artwork Specifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=46">
+<link rel="stylesheet" href="./styles.css?v=47">
 </head>
 <body>
 <header class="header">
@@ -290,7 +290,7 @@
   }
   function buildPrintFormat(name,values,trimText){
    const get=key=>values.find(v=>String(v[0]).toLowerCase()===key.toLowerCase())?.[1]||"";
-   const parse=value=>{const m=String(value||"").match(/([\\d.]+)\\s*[×x]\\s*([\\d.]+)/i);return m?{w:+m[1],h:+m[2]}:null};
+   const parse=value=>{const m=String(value||"").match(/([\d.]+)\s*[×x]\s*([\d.]+)/i);return m?{w:+m[1],h:+m[2]}:null};
    const page=parse(trimText)||{w:200,h:270},isDps=/double page|spread/i.test(name);
    const trim=parse(get("Trim"))||(isDps?parse(get("Size")):page),size=parse(get("Size"))||trim;
    const bleed=parse(get("Bleed"))||(isDps&&trim?{w:trim.w+6,h:trim.h+6}:null),type=parse(get("Type"));
