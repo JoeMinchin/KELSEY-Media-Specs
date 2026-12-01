@@ -6,7 +6,7 @@
 <title>Kelsey Media | Artwork Specifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=52">
+<link rel="stylesheet" href="./styles.css?v=53">
 </head>
 <body>
 <header class="header">
@@ -220,7 +220,10 @@
     const slug=p.label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
     const ratio=p.w/p.h,shape=ratio>=3?"wide":ratio>=1.35?"landscape":ratio<.8?"portrait":"square";
     const art='<div class="example-ad-art '+shape+'" style="--asset-ratio:'+p.w+'/'+p.h+'"><span class="example-ad-k">K</span><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div>';
-    const desktop='<div class="context-device context-desktop"><div class="context-monitor"><div class="context-browser-bar"><i></i><i></i><i></i></div><div class="context-site"><div class="context-site-nav"></div><div class="context-site-body"><div class="context-site-copy"></div><div class="context-slot" style="--ad-ratio:'+p.w+'/'+p.h+'"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div></div><small>DESKTOP WEBSITE</small></div>';
+    const takeover=/page takeover|mixed standard display format/i.test(item.name);
+    const desktop=takeover
+      ?'<div class="context-device context-desktop"><div class="context-monitor"><div class="context-browser-bar"><i></i><i></i><i></i></div><div class="context-site takeover-site"><div class="context-site-nav"></div><div class="takeover-billboard"><strong>BILLBOARD · TOP OF PAGE</strong><small>970 × 250 px</small></div><div class="takeover-editorial"><div class="context-site-copy"></div><div class="takeover-side-slot">MPU / DOUBLE MPU</div></div><div class="takeover-leaderboard"><strong>LEADERBOARD · BOTTOM OF PAGE</strong><small>728 × 90 px</small></div></div></div><small>DESKTOP WEBSITE · TAKEOVER</small></div>'
+      :'<div class="context-device context-desktop"><div class="context-monitor"><div class="context-browser-bar"><i></i><i></i><i></i></div><div class="context-site"><div class="context-site-nav"></div><div class="context-site-body"><div class="context-site-copy"></div><div class="context-slot" style="--ad-ratio:'+p.w+'/'+p.h+'"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div></div><small>DESKTOP WEBSITE</small></div>';
     const phone='<div class="context-device context-phone-wrap"><div class="context-phone"><i></i><div class="context-phone-site"><b></b><span></span><span></span><div class="context-phone-slot"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div><small>MOBILE WEBSITE</small></div>';
     const email='<div class="context-device context-email"><div class="context-email-window"><b>NEWSLETTER</b><div></div><div class="context-email-slot">'+esc(p.label)+' · '+p.w+' × '+p.h+' px</div><p>Newsletter content and supporting copy</p></div><small>EMAIL PLACEMENT</small></div>';
     const context=p.device==="mobile"?phone:p.device==="email"?email:p.device==="desktop + mobile"?desktop+phone:desktop;
@@ -242,22 +245,17 @@ function load(data){
   function renderSelectedPrint(){
    const title=$("selectedPublication"),trimLabel=$("selectedTrim"),select=$("printFormatSelect"),detail=$("printFormatDetail");
    if(!selectedPublication){title.textContent="No publications found";trimLabel.textContent="Try another search.";select.innerHTML="";detail.innerHTML="";return;}
-   title.textContent=selectedPublication.name;trimLabel.textContent="Publication trim: "+selectedPublication.trim+" mm";
-   const specs=data.printSpecs[selectedPublication.trim]||{},formats=Object.keys(specs);
-   if(!formats.length){select.innerHTML="";detail.innerHTML='<p class="print-empty-note">No print dimensions are available for this publication. Please contact Kelsey Media Production.</p>';return;}
-   if(!formats.includes(selectedFormat))selectedFormat=formats.find(x=>/^full page$/i.test(x))||formats[0];
-   select.innerHTML=formats.map(name=>'<option value="'+esc(name)+'"'+(name===selectedFormat?' selected':'')+'>'+esc(name)+'</option>').join("");
-   detail.innerHTML=buildPrintFormat(selectedFormat,specs[selectedFormat],selectedPublication.trim);
-  }
-  function buildPrintFormat(name,values,trimText){
+   title.textContent=selectedPublication.name;trfunction buildPrintFormat(name,values,trimText){
    const get=key=>values.find(v=>String(v[0]).toLowerCase()===key.toLowerCase())?.[1]||"";
    const parse=value=>{const m=String(value||"").match(/([\d.]+)\s*[×x]\s*([\d.]+)/i);return m?{w:+m[1],h:+m[2]}:null};
    const page=parse(trimText)||{w:200,h:270},isDps=/double page|spread/i.test(name);
    const trim=parse(get("Trim"))||(isDps?parse(get("Size")):page),size=parse(get("Size"))||trim;
    const bleed=parse(get("Bleed"))||(isDps&&trim?{w:trim.w+6,h:trim.h+6}:null),type=parse(get("Type"));
    const fmt=v=>v?Math.round(v.w*100)/100+" × "+Math.round(v.h*100)/100+" mm":"Not specified";
-   const card=(label,value,note,primary)=>'<article class="print-measure-card'+(primary?' is-primary':'')+'"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></article>';
-   const cards=card(isDps?"Full spread trim":"Trim size",fmt(trim),isDps?"Two full pages side by side":"Width × height",true)+(bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge",false):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area",false):"");
+   const card=(label,value,note)=>'<div class="print-measure-row"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>';
+   const cards=isDps
+    ?'<section class="print-measure-panel dps-measure-panel"><div class="print-measure-panel-heading">DPS · COMPLETE SPREAD SPECIFICATION</div>'+card("Full spread trim",fmt(trim),"Two full pages side by side")+card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge")+card("Type area / safe area",fmt(type),"Keep text and important details within this area")+'</section>'
+    :'<section class="print-measure-panel">'+card("Trim size",fmt(trim),"Width × height")+ (bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge"):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area"):"")+'</section>';
    let diagram="";
    if(isDps){
     const oneW=trim?trim.w/2:page.w,oneH=trim?trim.h:page.h;
@@ -268,6 +266,10 @@ function load(data){
     if(/half page horizontal/.test(n)){x=(100-aw)/2;y=100-ah}else if(/half page vertical/.test(n)){x=0;y=(100-ah)/2}else if(/quarter page horizontal/.test(n)){x=0;y=100-ah}else if(/quarter page portrait|quarter page vertical/.test(n)){x=100-aw;y=0}else if(/eighth page/.test(n)){x=100-aw;y=100-ah}
     const isFull=/^full page$/i.test(name),tw=type?Math.min(100,type.w/page.w*100):90,th=type?Math.min(100,type.h/page.h*100):92;
     diagram='<div class="print-diagram"><div class="print-diagram-single"><div class="print-bleed-frame"><div class="print-trim-page" style="aspect-ratio:'+page.w+'/'+page.h+'"><div class="print-type-area" style="left:'+(100-tw)/2+'%;top:'+(100-th)/2+'%;width:'+tw+'%;height:'+th+'%"></div><div class="print-ad-placement'+(isFull?' is-full':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+aw+'%;height:'+ah+'%"><span>'+esc(fmt(size))+'</span></div></div></div></div><div class="print-diagram-legend"><span><i class="legend-bleed"></i> Bleed</span><span><i class="legend-trim"></i> Trim</span><span><i class="legend-page"></i> Type area</span></div><p>Width × height · Diagram to proportion</p></div>';
+   }
+   return '<div class="print-format-heading">'+esc(name)+'</div><div class="print-format-layout"><div class="print-measurements">'+cards+'</div>'+diagram+'</div>';
+  }
+  o:'+page.w+'/'+page.h+'"><div class="print-type-area" style="left:'+(100-tw)/2+'%;top:'+(100-th)/2+'%;width:'+tw+'%;height:'+th+'%"></div><div class="print-ad-placement'+(isFull?' is-full':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+aw+'%;height:'+ah+'%"><span>'+esc(fmt(size))+'</span></div></div></div></div><div class="print-diagram-legend"><span><i class="legend-bleed"></i> Bleed</span><span><i class="legend-trim"></i> Trim</span><span><i class="legend-page"></i> Type area</span></div><p>Width × height · Diagram to proportion</p></div>';
    }
    return '<div class="print-format-heading">'+esc(name)+'</div><div class="print-format-layout"><div class="print-measurements">'+cards+'</div>'+diagram+'</div>';
   }
