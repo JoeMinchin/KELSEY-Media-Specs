@@ -1256,3 +1256,103 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
   #digitalPage .device-stage-both .device-preview-mobile{width:76px!important;flex:0 0 76px!important}
   #digitalPage .device-stage-both .device-preview-mobile .device-shell.device-mobile{width:70px!important}
 }
+
+
+/* V45: correct the preview composition itself — centred devices, portrait handset, separate caption */
+#digitalPage .digital-preview-area.device-stage{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(24px,4vw,48px)!important;
+  min-height:330px!important;
+  padding:24px 24px 46px!important;
+  overflow:hidden!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-preview{
+  flex:0 1 auto!important;
+  align-self:center!important;
+  margin:0!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-preview-desktop{
+  width:min(54%,420px)!important;
+  max-width:420px!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-shell.device-desktop{
+  width:100%!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-preview-mobile{
+  width:100px!important;
+  flex:0 0 100px!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-shell.device-mobile{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:88px!important;
+  min-width:88px!important;
+  max-width:88px!important;
+  height:191px!important;
+  min-height:191px!important;
+  max-height:191px!important;
+  aspect-ratio:auto!important;
+  padding:3px!important;
+  border:2px solid #26352b!important;
+  border-radius:18px!important;
+  flex:none!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-shell.device-mobile .device-screen.mobile-screen{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:16px 4px 5px!important;
+  border-radius:12px!important;
+  overflow:hidden!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-shell.device-mobile .mobile-page{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#digitalPage .digital-preview-area.device-stage .preview-caption{
+  position:absolute!important;
+  left:12px!important;
+  right:12px!important;
+  bottom:12px!important;
+  width:auto!important;
+  flex:none!important;
+  margin:0!important;
+  text-align:center!important;
+}
+#digitalPage .digital-preview-area.device-stage .device-label{
+  display:block!important;
+  text-align:center!important;
+}
+@media(max-width:650px){
+  #digitalPage .digital-preview-area.device-stage{
+    min-height:280px!important;
+    padding:16px 8px 42px!important;
+    gap:12px!important;
+  }
+  #digitalPage .digital-preview-area.device-stage .device-preview-desktop{
+    width:calc(100% - 94px)!important;
+    flex:1 1 auto!important;
+  }
+  #digitalPage .digital-preview-area.device-stage .device-preview-mobile{
+    width:82px!important;
+    flex:0 0 82px!important;
+  }
+  #digitalPage .digital-preview-area.device-stage .device-shell.device-mobile{
+    width:72px!important;
+    min-width:72px!important;
+    max-width:72px!important;
+    height:156px!important;
+    min-height:156px!important;
+    max-height:156px!important;
+  }
+}
