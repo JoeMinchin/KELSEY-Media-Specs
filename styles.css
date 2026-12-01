@@ -1180,3 +1180,79 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
     flex-basis:clamp(68px,20%,82px)!important;
   }
 }
+
+
+/* V44: give digital device previews proper room and keep the requirements readable below */
+#digitalPage .digital-detail{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:18px!important;
+  align-items:start!important;
+}
+#digitalPage .digital-preview-area.device-stage{
+  width:100%!important;
+  min-width:0!important;
+  min-height:300px!important;
+  padding:24px 20px 18px!important;
+  box-sizing:border-box!important;
+}
+#digitalPage .device-stage-both{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(22px,4vw,42px)!important;
+}
+#digitalPage .device-stage-both .device-preview-desktop{
+  width:min(62%,440px)!important;
+  max-width:440px!important;
+  flex:0 1 440px!important;
+  min-width:0!important;
+}
+#digitalPage .device-stage-both .device-preview-desktop .device-screen{
+  aspect-ratio:16/9!important;
+}
+#digitalPage .device-stage-both .device-preview-mobile{
+  width:104px!important;
+  flex:0 0 104px!important;
+}
+#digitalPage .device-stage-both .device-preview-mobile .device-shell.device-mobile{
+  width:88px!important;
+  height:auto!important;
+  aspect-ratio:9/19.5!important;
+  padding:3px!important;
+  border:2px solid #26352b!important;
+  border-radius:17px!important;
+}
+#digitalPage .device-stage-both .device-preview-mobile .device-screen.mobile-screen{
+  width:100%!important;
+  height:100%!important;
+  padding:16px 4px 5px!important;
+  border-radius:12px!important;
+}
+#digitalPage .device-stage-both .device-preview-mobile .device-status{
+  top:6px!important;
+  width:23px!important;
+  height:3px!important;
+}
+#digitalPage .device-stage-both .device-preview-mobile .mobile-page{
+  width:100%!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+#digitalPage .device-preview-desktop .device-label,
+#digitalPage .device-preview-mobile .device-label{
+  margin-top:2px!important;
+}
+#digitalPage .device-stage-both .preview-caption{
+  margin-top:4px!important;
+}
+@media(max-width:650px){
+  #digitalPage .digital-detail{grid-template-columns:minmax(0,1fr)!important}
+  #digitalPage .digital-preview-area.device-stage{min-height:245px!important;padding:18px 8px 14px!important}
+  #digitalPage .device-stage-both{gap:12px!important}
+  #digitalPage .device-stage-both .device-preview-desktop{width:calc(100% - 100px)!important;flex:1 1 auto!important}
+  #digitalPage .device-stage-both .device-preview-mobile{width:76px!important;flex:0 0 76px!important}
+  #digitalPage .device-stage-both .device-preview-mobile .device-shell.device-mobile{width:70px!important}
+}
