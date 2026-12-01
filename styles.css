@@ -1657,3 +1657,29 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
  #digitalPage .is-combination .example-double-mpu .example-ad-art{min-height:170px}
  #digitalPage .example-ad-art strong{font-size:9px}
 }
+
+/* Print specification controls: clear, accessible expand and select states */
+#printPage .print-publication-button{width:100%;display:block;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #dce8de;background:transparent;color:#263d2c;font:600 12px "DM Sans",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+#printPage .print-publication-button:hover{background:#e4f2e7;color:#174d2a}
+#printPage .print-publication-button.is-selected{background:#1f6335;color:#fff;font-weight:700;border-radius:5px}
+#printPage .print-format-control select{appearance:auto;min-height:46px;border:1px solid #9fbea5;border-radius:6px;background:#fff;color:#203b28;padding:0 38px 0 13px;font:600 13px "DM Sans",sans-serif;box-shadow:0 2px 8px rgba(24,55,34,.06);cursor:pointer}
+#printPage .print-format-control select:focus-visible,#printPage .print-publication-button:focus-visible{outline:3px solid #4e9b60;outline-offset:2px}
+#printPage .print-format-control label{font-size:12px;letter-spacing:.4px;font-weight:800;color:#244b2d}
+#printPage .print-measure-panel{background:#fff;border:1px solid #d2e2d5;border-radius:10px;overflow:hidden;box-shadow:0 5px 18px rgba(26,64,36,.06)}
+#printPage .print-measure-panel-heading{padding:12px 16px;background:#244b2d;color:#fff;font:800 10px Manrope,sans-serif;letter-spacing:1.2px}
+#printPage .print-measure-row{display:grid;grid-template-columns:minmax(115px,1fr) auto;gap:4px 14px;align-items:baseline;padding:14px 16px;border-bottom:1px solid #e4ede5}
+#printPage .print-measure-row:last-child{border-bottom:0}
+#printPage .print-measure-row span{font:700 12px Manrope,sans-serif;color:#536b58}
+#printPage .print-measure-row strong{font:800 19px/1.2 Manrope,sans-serif;color:#1d4329;text-align:right;white-space:nowrap}
+#printPage .print-measure-row small{grid-column:1/-1;font-size:10px;line-height:1.4;color:#7a897d}
+#printPage .dps-measure-panel .print-measure-row{padding:16px 18px}
+#printPage .print-diagram-dps .print-diagram-spread{width:100%;max-width:520px;margin:0 auto}
+#digitalPage .takeover-site{padding:7px!important;min-height:180px}
+#digitalPage .takeover-billboard,#digitalPage .takeover-leaderboard{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#a5d8b0;border:1px solid #4d8c5b;color:#19472a;gap:2px}
+#digitalPage .takeover-billboard{height:37px;margin-bottom:7px}
+#digitalPage .takeover-leaderboard{height:23px;margin-top:7px}
+#digitalPage .takeover-billboard strong,#digitalPage .takeover-leaderboard strong{font:800 8px Manrope,sans-serif}
+#digitalPage .takeover-billboard small,#digitalPage .takeover-leaderboard small{font:600 7px "DM Sans",sans-serif}
+#digitalPage .takeover-editorial{display:grid;grid-template-columns:1fr 26%;gap:7px;min-height:78px}
+#digitalPage .takeover-side-slot{background:#e5eee7;border:1px dashed #829b88;display:grid;place-items:center;text-align:center;color:#55705c;font:700 7px Manrope,sans-serif;padding:3px}
+@media(max-width:520px){#printPage .print-measure-row{grid-template-columns:1fr;gap:4px}#printPage .print-measure-row strong{text-align:left;white-space:normal;font-size:18px}}
