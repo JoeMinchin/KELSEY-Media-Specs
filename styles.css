@@ -881,3 +881,133 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 @media(max-width:760px){
   #digitalPage .device-preview-desktop{max-width:320px}
 }
+
+
+/* FINAL VISUAL REFINEMENT — landing tiles and digital device frames */
+
+/* Keep both landing descriptions on one line and anchor both text groups identically */
+@media (min-width:651px){
+  .choice-title{
+    left:clamp(25px,5vw,76px)!important;
+    bottom:clamp(150px,19vh,220px)!important;
+    white-space:nowrap;
+  }
+  .choice-desc{
+    left:clamp(25px,5vw,76px)!important;
+    bottom:clamp(91px,11.5vh,136px)!important;
+    width:max-content;
+    max-width:calc(100% - 150px)!important;
+    min-height:0!important;
+    white-space:nowrap;
+    font-size:clamp(12px,1vw,14px);
+  }
+  .choice-action{
+    left:clamp(25px,5vw,76px)!important;
+    right:clamp(25px,5vw,76px)!important;
+    bottom:clamp(25px,5vw,76px)!important;
+  }
+}
+
+/* Desktop: separate slim screen from its stand; no chunky laptop-like casing */
+#digitalPage .device-preview-desktop{width:min(100%,390px);flex:0 1 390px}
+#digitalPage .device-shell.device-desktop{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+#digitalPage .device-shell.device-desktop .device-screen{
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  border:3px solid #26352b;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:0 3px 9px #17251b18;
+  overflow:hidden;
+}
+#digitalPage .device-shell.device-desktop .browser-bar{height:14px}
+#digitalPage .device-shell.device-desktop .device-page{
+  box-sizing:border-box;
+  height:calc(100% - 14px);
+  padding:7px;
+}
+#digitalPage .device-shell.device-desktop .desktop-stand{
+  position:relative;
+  width:46px;
+  height:13px;
+  margin:0 auto;
+  background:linear-gradient(to right,#aab3ac,#d6dcd7 50%,#aab3ac);
+  border:0;
+  border-radius:0 0 2px 2px;
+}
+#digitalPage .device-shell.device-desktop .desktop-stand:after{
+  content:"";
+  position:absolute;
+  width:82px;
+  height:4px;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  background:#aab3ac;
+  border-radius:5px;
+}
+
+/* Phone: tall 9:19 handset, narrow bezel and no oversized dark frame */
+#digitalPage .device-preview-mobile{width:92px;flex:0 0 92px}
+#digitalPage .device-shell.device-mobile{
+  box-sizing:border-box;
+  width:82px;
+  height:auto;
+  aspect-ratio:9/19;
+  padding:3px;
+  border:2px solid #26352b;
+  border-radius:14px;
+  background:#26352b;
+  box-shadow:0 3px 9px #17251b18;
+  overflow:hidden;
+}
+#digitalPage .device-shell.device-mobile .device-screen.mobile-screen{
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border-radius:10px;
+  padding:13px 4px 5px;
+  background:#f4f7f4;
+  overflow:hidden;
+}
+#digitalPage .device-shell.device-mobile .device-status{
+  top:5px;
+  width:20px;
+  height:3px;
+  border-radius:4px;
+  background:#526057;
+}
+#digitalPage .device-shell.device-mobile .mobile-page{
+  width:100%;
+  min-height:0;
+  overflow:hidden;
+}
+#digitalPage .device-shell.device-mobile .mobile-site-header{height:7px}
+#digitalPage .device-shell.device-mobile .placement-unit{
+  min-height:0;
+  max-height:none!important;
+  height:auto;
+  aspect-ratio:var(--placement-ratio);
+  flex-shrink:0;
+  padding:2px;
+}
+@media(max-width:650px){
+  .choice-desc{white-space:normal;min-height:0}
+  .choice-title{white-space:nowrap}
+}
