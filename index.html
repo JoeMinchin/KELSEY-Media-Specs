@@ -195,15 +195,15 @@
  function digitalAssetGallery(item){
   const spec=item.spec,name=item.name.toLowerCase(),cat=item.category.toLowerCase(),assets=[];
   const add=(label,w,h,device)=>{if(w&&h&&!assets.some(x=>x.label===label))assets.push({label,w,h,device});};
-  const re=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \\(Left\\)| \\(Right\\))?)\\s*:\\s*(\\d+)\\s*px?\\s*(?:W)?\\s*[×x]\\s*(\\d+)\\s*px?/gi;
+  const re=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \(Left\)| \(Right\))?)\s*:\s*(\d+)\s*px?\s*(?:W)?\s*[×x]\s*(\d+)\s*px?/gi;
   let m;
   while((m=re.exec(spec))){
-   const label=m[1].replace(/\\s*\\((?:Left|Right)\\)/i,"");
+   const label=m[1].replace(/\s*\((?:Left|Right)\)/i,"");
    const device=/Mobile Banner/i.test(label)?"mobile":/MPU/i.test(label)?"desktop + mobile":"desktop";
    add(label,+m[2],+m[3],device);
   }
   if(!assets.length){
-   const dim=spec.match(/Dimensions?\\s*:\\s*(\\d+)\\s*px?\\s*(?:W\\s*)?[×x]\\s*(\\d+)\\s*px?/i)||spec.match(/(\\d+)\\s*px?\\s*(?:W\\s*)?[×x]\\s*(\\d+)\\s*px?/i);
+   const dim=spec.match(/Dimensions?\s*:\s*(\d+)\s*px?\s*(?:W\s*)?[×x]\s*(\d+)\s*px?/i)||spec.match(/(\d+)\s*px?\s*(?:W\s*)?[×x]\s*(\d+)\s*px?/i);
    if(dim){let device="desktop";if(name==="mpu"||name==="double mpu")device="desktop + mobile";if(name==="mobile banner"||cat==="social media")device="mobile";if(cat==="enewsletter")device="desktop + mobile";add(item.name,+dim[1],+dim[2],device);}
   }
   if(name==="60/40")add("Baseline banner",600,300,"email");
