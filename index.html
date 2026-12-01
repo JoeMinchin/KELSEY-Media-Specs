@@ -196,17 +196,17 @@
  function digitalAssetGallery(item){
   const spec=item.spec||"",name=item.name.toLowerCase(),cat=item.category.toLowerCase(),assets=[];
   const add=(label,w,h,device,key)=>{if(w&&h&&!assets.some(x=>x.key===key))assets.push({label,w,h,device,key});};
-  const pattern=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \\(Left\\)| \\(Right\\))?)\\s*:\\s*(\\d+)\\s*px?\\s*(?:W)?\\s*[×x]\\s*(\\d+)\\s*px?/gi;
+  const pattern=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \(Left\)| \(Right\))?)\s*:\s*(\d+)\s*px?\s*(?:W)?\s*[×x]\s*(\d+)\s*px?/gi;
   let match;
   while((match=pattern.exec(spec))){
-    const raw=match[1],label=raw.replace(/\\s*\\((?:Left|Right)\\)/i,"");
-    const side=(raw.match(/\\((Left|Right)\\)/i)||[])[1];
+    const raw=match[1],label=raw.replace(/\s*\((?:Left|Right)\)/i,"");
+    const side=(raw.match(/\((Left|Right)\)/i)||[])[1];
     const key=side?label+" "+side:label;
     const device=/Mobile Banner/i.test(label)?"mobile":/MPU/i.test(label)?"desktop + mobile":"desktop";
     add(side?label+" · "+side:label,+match[2],+match[3],device,key);
   }
   if(!assets.length){
-    const dim=spec.match(/Dimensions?\\s*:\\s*(\\d+)\\s*px?\\s*(?:W\\s*)?[×x]\\s*(\\d+)\\s*px?/i);
+    const dim=spec.match(/Dimensions?\s*:\s*(\d+)\s*px?\s*(?:W\s*)?[×x]\s*(\d+)\s*px?/i);
     if(dim){let w=+dim[1],h=+dim[2];if(name==="60/40"){w=600;h=300;}const device=cat==="social media"?"mobile":cat==="enewsletter"?"email":(name==="mpu"||name==="double mpu")?"desktop + mobile":"desktop";add(item.name,w,h,device,item.name);}
   }
   if(name==="60/40"&&!assets.length)add("Baseline banner",600,300,"email","baseline");
