@@ -6,7 +6,7 @@
 <title>Kelsey Media | Artwork Specifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=51">
+<link rel="stylesheet" href="./styles.css?v=52">
 </head>
 <body>
 <header class="header">
@@ -194,34 +194,39 @@
   return '<section class="ks-print-spec">'+singleSection+table+'</section>';
  }
  function digitalAssetGallery(item){
-  const spec=item.spec,name=item.name.toLowerCase(),cat=item.category.toLowerCase(),assets=[];
-  const add=(label,w,h,device)=>{if(w&&h&&!assets.some(x=>x.label===label))assets.push({label,w,h,device});};
-  const re=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \(Left\)| \(Right\))?)\s*:\s*(\d+)\s*px?\s*(?:W)?\s*[×x]\s*(\d+)\s*px?/gi;
-  let m;
-  while((m=re.exec(spec))){
-   const label=m[1].replace(/\s*\((?:Left|Right)\)/i,"");
-   add(label,+m[2],+m[3],/Mobile Banner/i.test(label)?"mobile":/MPU/i.test(label)?"desktop + mobile":"desktop");
+  const spec=item.spec||"",name=item.name.toLowerCase(),cat=item.category.toLowerCase(),assets=[];
+  const add=(label,w,h,device,key)=>{if(w&&h&&!assets.some(x=>x.key===key))assets.push({label,w,h,device,key});};
+  const pattern=/(Leaderboard|Double MPU|MPU|Billboard|Mobile Banner|Page Skin(?: \\(Left\\)| \\(Right\\))?)\\s*:\\s*(\\d+)\\s*px?\\s*(?:W)?\\s*[×x]\\s*(\\d+)\\s*px?/gi;
+  let match;
+  while((match=pattern.exec(spec))){
+    const raw=match[1],label=raw.replace(/\\s*\\((?:Left|Right)\\)/i,"");
+    const side=(raw.match(/\\((Left|Right)\\)/i)||[])[1];
+    const key=side?label+" "+side:label;
+    const device=/Mobile Banner/i.test(label)?"mobile":/MPU/i.test(label)?"desktop + mobile":"desktop";
+    add(side?label+" · "+side:label,+match[2],+match[3],device,key);
   }
   if(!assets.length){
-   const dim=spec.match(/Dimensions?\s*:\s*(\d+)\s*px?\s*(?:W\s*)?[×x]\s*(\d+)\s*px?/i)||spec.match(/(\d+)\s*px?\s*(?:W\s*)?[×x]\s*(\d+)\s*px?/i);
-   if(dim){let device="desktop";if(name==="mpu"||name==="double mpu")device="desktop + mobile";if(name==="mobile banner"||cat==="social media")device="mobile";if(cat==="enewsletter")device="email";add(item.name,+dim[1],+dim[2],device);}
+    const dim=spec.match(/Dimensions?\\s*:\\s*(\\d+)\\s*px?\\s*(?:W\\s*)?[×x]\\s*(\\d+)\\s*px?/i);
+    if(dim){let w=+dim[1],h=+dim[2];if(name==="60/40"){w=600;h=300;}const device=cat==="social media"?"mobile":cat==="enewsletter"?"email":(name==="mpu"||name==="double mpu")?"desktop + mobile":"desktop";add(item.name,w,h,device,item.name);}
   }
-  if(name==="60/40")add("Baseline banner",600,300,"email");
+  if(name==="60/40"&&!assets.length)add("Baseline banner",600,300,"email","baseline");
   if(!assets.length){
-   const label=/fireplace|video/i.test(name)?"Bespoke creative":/advertorial/i.test(name)?"Branded article": "Creative supplied to brief";
-   return '<section class="digital-examples"><div class="digital-examples-heading"><span>EXAMPLE ASSETS</span><small>CREATIVE GUIDANCE</small></div><div class="digital-bespoke"><strong>'+label+'</strong><p>No fixed banner dimensions apply to this placement. Supply artwork to the agreed brief and confirm requirements with the Digital team.</p></div></section>';
+    const bespoke=/fireplace|video/i.test(name),article=/advertorial/i.test(name);
+    const label=bespoke?"Bespoke creative":article?"Branded article":cat==="social media"?"Social post creative":"Creative supplied to brief";
+    return '<section class="digital-examples"><div class="digital-examples-heading"><span>EXAMPLE ASSETS</span><small>CREATIVE GUIDANCE</small></div><div class="digital-bespoke"><strong>'+label+'</strong><p>'+(article?"This is an editorial content placement rather than a fixed-size display advert. Supply a detailed brief, 3–5 high-resolution images and the relevant URLs.":bespoke?"The artwork is tailored to the booking. Contact the Digital team to confirm the creative specifications before supplying files.":"No fixed pixel dimensions are stated in the supplied specification. Follow the booking brief and confirm requirements with the Digital team.")+'</p></div></section>';
   }
-  const combo=assets.length>1;
-  const cards=assets.map((p,i)=>{
-   const slug=p.label.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-   const ratio=p.w/p.h,shape=ratio>3?"wide":ratio>1.35?"landscape":ratio<.8?"portrait":"square";
-   const ad='<div class="example-ad-art '+shape+'" style="--ad-ratio:'+p.w+'/'+p.h+'"><span class="example-ad-k">K</span><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div>';
-   const desktop='<div class="context-device context-desktop"><div class="context-monitor"><div class="context-browser-bar"><i></i><i></i><i></i></div><div class="context-site"><div class="context-site-nav"></div><div class="context-site-body"><div class="context-site-copy"></div><div class="context-slot" style="--ad-ratio:'+p.w+'/'+p.h+'"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div></div><small>DESKTOP WEBSITE</small></div>';
-   const phone='<div class="context-device context-phone-wrap"><div class="context-phone"><i></i><div class="context-phone-site"><b></b><span></span><span></span><div class="context-phone-slot"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div><small>MOBILE WEBSITE</small></div>';
-   const context=p.device==="mobile"?phone:p.device==="email"?'<div class="context-device context-email"><div class="context-email-window"><b>NEWSLETTER</b><div></div><div class="context-email-slot">'+esc(p.label)+' · '+p.w+' × '+p.h+' px</div><p>Newsletter content and supporting copy</p></div><small>EMAIL PLACEMENT</small></div>':p.device==="desktop + mobile"?desktop+phone:desktop;
-   return '<article class="example-asset example-'+slug+'" tabindex="0"><div class="example-asset-title">'+esc(p.label)+'</div>'+ad+'<div class="example-asset-foot"><span>'+p.w+' × '+p.h+' px</span><span>'+esc(p.device==="desktop + mobile"?"DESKTOP + MOBILE":p.device.toUpperCase())+'</span></div><div class="example-context">'+context+'</div></article>';
+  const combined=assets.length>1;
+  const cards=assets.map(p=>{
+    const slug=p.label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+    const ratio=p.w/p.h,shape=ratio>=3?"wide":ratio>=1.35?"landscape":ratio<.8?"portrait":"square";
+    const art='<div class="example-ad-art '+shape+'" style="--asset-ratio:'+p.w+'/'+p.h+'"><span class="example-ad-k">K</span><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div>';
+    const desktop='<div class="context-device context-desktop"><div class="context-monitor"><div class="context-browser-bar"><i></i><i></i><i></i></div><div class="context-site"><div class="context-site-nav"></div><div class="context-site-body"><div class="context-site-copy"></div><div class="context-slot" style="--ad-ratio:'+p.w+'/'+p.h+'"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div></div><small>DESKTOP WEBSITE</small></div>';
+    const phone='<div class="context-device context-phone-wrap"><div class="context-phone"><i></i><div class="context-phone-site"><b></b><span></span><span></span><div class="context-phone-slot"><strong>'+esc(p.label)+'</strong><small>'+p.w+' × '+p.h+' px</small></div></div></div><small>MOBILE WEBSITE</small></div>';
+    const email='<div class="context-device context-email"><div class="context-email-window"><b>NEWSLETTER</b><div></div><div class="context-email-slot">'+esc(p.label)+' · '+p.w+' × '+p.h+' px</div><p>Newsletter content and supporting copy</p></div><small>EMAIL PLACEMENT</small></div>';
+    const context=p.device==="mobile"?phone:p.device==="email"?email:p.device==="desktop + mobile"?desktop+phone:desktop;
+    return '<article class="example-asset example-'+slug+'" tabindex="0" aria-label="'+esc(p.label+', '+p.w+' by '+p.h+' pixels')+'"><div class="example-asset-title">'+esc(p.label)+'</div>'+art+'<div class="example-asset-foot"><span>'+p.w+' × '+p.h+' px</span><span>'+esc(p.device==="desktop + mobile"?"DESKTOP + MOBILE":p.device.toUpperCase())+'</span></div><div class="example-context">'+context+'</div></article>';
   }).join("");
-  return '<section class="digital-examples"><div class="digital-examples-heading"><span>EXAMPLE ASSETS</span><small>'+assets.length+' FORMATS</small></div><div class="digital-example-grid'+(combo?' is-combination':'')+'">'+cards+'</div><p class="digital-examples-hint">Hover over an asset to see how it appears within a website or screen.</p></section>';
+  return '<section class="digital-examples"><div class="digital-examples-heading"><span>EXAMPLE ASSETS</span><small>'+assets.length+' '+(assets.length===1?"FORMAT":"FORMATS")+'</small></div><div class="digital-example-grid'+(combined?' is-combination':'')+'">'+cards+'</div><p class="digital-examples-hint">Hover or focus an example to preview its position on screen.</p></section>';
  }
 function load(data){
   $("printCount").textContent=data.publications.length+" TITLES";
