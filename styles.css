@@ -1772,7 +1772,7 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 /* Extremely subtle Kelsey-green contour-line texture */
 #printPage .print-main{position:relative;isolation:isolate}
 #printPage .print-main::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.19;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' viewBox='0 0 420 320'%3E%3Cg fill='none' stroke='%2379aa85' stroke-width='1'%3E%3Cpath d='M-30 80 C40 10 95 10 150 65 S260 135 330 65 S420 15 470 60'/%3E%3Cpath d='M-30 96 C40 26 95 26 150 81 S260 151 330 81 S420 31 470 76'/%3E%3Cpath d='M-30 112 C40 42 95 42 150 97 S260 167 330 97 S420 47 470 92'/%3E%3Cpath d='M-30 230 C30 170 100 170 155 220 S265 285 330 220 S415 175 470 215'/%3E%3Cpath d='M-30 246 C30 186 100 186 155 236 S265 301 330 236 S415 191 470 231'/%3E%3Cpath d='M-30 262 C30 202 100 202 155 252 S265 317 330 252 S415 207 470 247'/%3E%3C/g%3E%3C/svg%3E");
   background-size:420px 320px;
 }
@@ -1784,3 +1784,5 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 #printPage .print-diagram.highlight-bleed .print-bleed-frame{background:#c8e6cf;box-shadow:0 0 0 5px #a5d8b080}
 #printPage .print-diagram.highlight-trim .print-trim-page{outline:4px solid #39794b;outline-offset:3px}
 #printPage .print-diagram.highlight-type .print-type-area{background:#a5d8b0b8;outline:2px solid #287344;outline-offset:2px}
+
+#printPage .print-main > *{position:relative;z-index:1}
