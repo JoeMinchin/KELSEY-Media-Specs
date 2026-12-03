@@ -6,7 +6,7 @@
 <title>Kelsey Media | Artwork Specifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=54">
+<link rel="stylesheet" href="./styles.css?v=55">
 </head>
 <body>
 <header class="header">
@@ -256,8 +256,8 @@ function load(data){
    const trim=parse(get("Trim"))||(isDps?parse(get("Size")):page),size=parse(get("Size"))||trim;
    const bleed=parse(get("Bleed"))||(isDps&&trim?{w:trim.w+6,h:trim.h+6}:null),type=parse(get("Type"));
    const fmt=v=>v?Math.round(v.w*100)/100+" × "+Math.round(v.h*100)/100+" mm":"Not specified";
-   const card=(label,value,note,primary)=>'<article class="print-measure-card'+(primary?' is-primary':'')+'"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></article>';
-   const cards=card(isDps?"Full spread trim":"Trim size",fmt(trim),isDps?"Two full pages side by side":"Width × height",true)+(bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge",false):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area",false):"");
+   const card=(label,value,note)=>'<div class="print-measure-row"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>';
+   const cards='<section class="print-measure-panel">'+card(isDps?"Full spread trim":"Trim size",fmt(trim),isDps?"Two full pages side by side":"Width × height")+(bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge"):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area"):"")+'</section>';
    let diagram="";
    if(isDps){
     const oneW=trim?trim.w/2:page.w,oneH=trim?trim.h:page.h;
