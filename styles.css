@@ -1758,3 +1758,12 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 @media (max-width:1099px){
   #printPage .print-measure-panel{height:auto;min-height:0}
 }
+
+
+/* Slightly tighten the print workspace vertically so the full spec fits on screen */
+@media (min-width:1100px){
+  #printPage .print-main{padding-top:20px}
+  #printPage .print-main-header{margin-bottom:18px}
+  #printPage .print-format-control{margin-bottom:18px}
+  #printPage .print-format-heading{margin-bottom:12px}
+}
