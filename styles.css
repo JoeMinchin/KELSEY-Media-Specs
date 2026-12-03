@@ -1683,3 +1683,38 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 #digitalPage .takeover-editorial{display:grid;grid-template-columns:1fr 26%;gap:7px;min-height:78px}
 #digitalPage .takeover-side-slot{background:#e5eee7;border:1px dashed #829b88;display:grid;place-items:center;text-align:center;color:#55705c;font:700 7px Manrope,sans-serif;padding:3px}
 @media(max-width:520px){#printPage .print-measure-row{grid-template-columns:1fr;gap:4px}#printPage .print-measure-row strong{text-align:left;white-space:normal;font-size:18px}}
+
+
+/* Use the available desktop workspace more effectively */
+@media (min-width: 1100px){
+  #printPage .print-main{padding:34px clamp(28px,3.2vw,58px) 64px}
+  #printPage .print-format-layout{
+    grid-template-columns:minmax(0,1.55fr) minmax(340px,.9fr);
+    gap:clamp(28px,3vw,52px);
+    align-items:start;
+    width:100%;
+  }
+  #printPage .print-measurements{min-width:0}
+  #printPage .print-measure-panel{width:100%}
+  #printPage .print-diagram{
+    width:100%;
+    max-width:none;
+    min-height:440px;
+    padding:34px 28px 24px;
+    justify-content:center;
+  }
+  #printPage .print-diagram-single{width:min(100%,390px)}
+  #printPage .print-diagram-spread{width:min(100%,560px)}
+}
+@media (min-width:1500px){
+  #printPage .print-format-layout{grid-template-columns:minmax(0,1.7fr) minmax(380px,.9fr)}
+  #printPage .print-diagram{min-height:480px}
+}
+@media (max-width:1099px){
+  #printPage .print-format-layout{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:22px}
+  #printPage .print-diagram{max-width:none;width:100%}
+}
+@media (max-width:760px){
+  #printPage .print-format-layout{grid-template-columns:minmax(0,1fr)}
+  #printPage .print-diagram{min-height:300px}
+}
