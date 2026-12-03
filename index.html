@@ -6,7 +6,7 @@
 <title>Kelsey Media | Artwork Specifications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=58">
+<link rel="stylesheet" href="./styles.css?v=59">
 </head>
 <body>
 <header class="header">
@@ -256,8 +256,8 @@ function load(data){
    const trim=parse(get("Trim"))||(isDps?parse(get("Size")):page),size=parse(get("Size"))||trim;
    const bleed=parse(get("Bleed"))||(isDps&&trim?{w:trim.w+6,h:trim.h+6}:null),type=parse(get("Type"));
    const fmt=v=>v?Math.round(v.w*100)/100+" × "+Math.round(v.h*100)/100+" mm":"Not specified";
-   const card=(label,value,note)=>'<div class="print-measure-row"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>';
-   const cards='<section class="print-measure-panel">'+card(isDps?"Full spread trim":"Trim size",fmt(trim),isDps?"Two full pages side by side":"Width × height")+(bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge"):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area"):"")+'</section>';
+   const card=(label,value,note,target)=>'<div class="print-measure-row" data-highlight-target="'+target+'" tabindex="0" role="button" aria-label="Highlight '+label+' on the advert diagram"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>';
+   const cards='<section class="print-measure-panel">'+card(isDps?"Full spread trim":"Trim size",fmt(trim),isDps?"Two full pages side by side":"Width × height","trim")+(bleed?card("Artwork including bleed",fmt(bleed),"3 mm bleed on each outer edge","bleed"):"")+(type?card("Type area / safe area",fmt(type),"Keep text and important details within this area","type"):"")+'</section>';
    let diagram="";
    if(isDps){
     const oneW=trim?trim.w/2:page.w,oneH=trim?trim.h:page.h;
@@ -271,6 +271,28 @@ function load(data){
    }
    return '<div class="print-format-heading">'+esc(name)+'</div><div class="print-format-layout"><div class="print-measurements">'+cards+'</div>'+diagram+'</div>';
   }
+  const printDetail=$("printFormatDetail");
+  function highlightPrintLayer(target,on){
+    const diagram=printDetail.querySelector(".print-diagram");
+    if(!diagram)return;
+    diagram.classList.toggle("highlight-"+target,on);
+  }
+  printDetail.addEventListener("pointerover",e=>{
+    const row=e.target.closest(".print-measure-row");
+    if(row&&!row.contains(e.relatedTarget))highlightPrintLayer(row.dataset.highlightTarget,true);
+  });
+  printDetail.addEventListener("pointerout",e=>{
+    const row=e.target.closest(".print-measure-row");
+    if(row&&!row.contains(e.relatedTarget))highlightPrintLayer(row.dataset.highlightTarget,false);
+  });
+  printDetail.addEventListener("focusin",e=>{
+    const row=e.target.closest(".print-measure-row");
+    if(row)highlightPrintLayer(row.dataset.highlightTarget,true);
+  });
+  printDetail.addEventListener("focusout",e=>{
+    const row=e.target.closest(".print-measure-row");
+    if(row)highlightPrintLayer(row.dataset.highlightTarget,false);
+  });
   $("printList").addEventListener("click",e=>{const btn=e.target.closest("[data-publication]");if(!btn)return;selectedPublication=data.publications.find(p=>p.name===btn.dataset.publication)||null;selectedFormat="";renderPrint(data.publications.filter(p=>p.name.toLowerCase().includes($("printSearch").value.trim().toLowerCase())));});
   $("printSearch").addEventListener("input",e=>renderPrint(data.publications.filter(p=>p.name.toLowerCase().includes(e.target.value.trim().toLowerCase()))));
   $("printFormatSelect").addEventListener("change",e=>{selectedFormat=e.target.value;renderSelectedPrint()});
