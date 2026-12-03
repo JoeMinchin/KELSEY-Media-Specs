@@ -1718,3 +1718,43 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
   #printPage .print-format-layout{grid-template-columns:minmax(0,1fr)}
   #printPage .print-diagram{min-height:300px}
 }
+
+
+/* Fill the available specification area instead of leaving unused space */
+@media (min-width:1100px){
+  #printPage .print-format-layout{
+    align-items:stretch;
+    grid-template-columns:minmax(0,1.45fr) minmax(380px,.95fr);
+    gap:clamp(26px,2.4vw,42px);
+  }
+  #printPage .print-measurements{height:100%}
+  #printPage .print-measure-panel{
+    height:100%;
+    min-height:520px;
+    display:flex;
+    flex-direction:column;
+  }
+  #printPage .print-measure-row{
+    flex:1;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-content:center;
+    gap:8px 22px;
+    padding:24px 30px;
+  }
+  #printPage .print-measure-row span{font-size:14px}
+  #printPage .print-measure-row strong{font-size:clamp(23px,1.7vw,31px)}
+  #printPage .print-measure-row small{font-size:12px}
+  #printPage .print-diagram{min-height:520px}
+  #printPage .print-bleed-frame{width:min(100%,340px)}
+}
+@media (min-width:1500px){
+  #printPage .print-format-layout{grid-template-columns:minmax(0,1.5fr) minmax(420px,.95fr)}
+  #printPage .print-measure-panel{min-height:560px}
+  #printPage .print-diagram{min-height:560px}
+  #printPage .print-bleed-frame{width:min(100%,370px)}
+}
+@media (max-width:1099px){
+  #printPage .print-measure-panel{height:auto;min-height:0}
+}
