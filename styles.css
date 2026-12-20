@@ -1782,3 +1782,99 @@ body:has(.landing:not([hidden])) .header{background:#fff!important;border-bottom
 #printPage .print-diagram.highlight-type .print-type-area{background:#a5d8b0b8;outline:2px solid #287344;outline-offset:2px}
 
 #printPage .print-main > *{position:relative;z-index:1}
+
+
+/* Kelsey Media visual refinement — cohesive, calm and production-focused */
+:root{
+  --km-ink:#183323;
+  --km-green:#1e6339;
+  --km-mint:#a5d8b0;
+  --km-pale:#f3f8f4;
+  --km-line:#d9e7dc;
+  --km-muted:#6c7c70;
+}
+body{color:var(--km-ink);background:#f7faf7}
+.header{height:72px;padding-inline:clamp(20px,5vw,76px);border-bottom:1px solid #e3ebe4;box-shadow:0 2px 14px rgba(27,58,35,.035)}
+.brand img{width:134px;height:44px}
+.back-button{border:1px solid #d8e8dc;border-radius:6px;background:#f0f7f1;padding:10px 16px;transition:background .18s,border-color .18s}
+.back-button:hover{background:#e4f2e7;border-color:#bad8c1}
+
+/* Landing page: restrained editorial presentation */
+.landing{
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(165,216,176,.17),transparent 40%),
+    radial-gradient(ellipse at 85% 80%,rgba(36,91,53,.08),transparent 42%),
+    #f6faf6;
+}
+.landing-heading{padding-bottom:clamp(18px,3vh,32px)}
+.landing-heading .eyebrow{color:#477a54;letter-spacing:2.5px}
+.landing-heading h1{color:#173623;font-size:clamp(30px,3.6vw,46px);letter-spacing:-1.9px}
+.landing-heading p{color:#64776a;font-size:14px}
+.split{gap:14px;max-width:1540px}
+.choice{
+  border-radius:12px;
+  padding:clamp(26px,4vw,58px);
+  box-shadow:0 10px 34px rgba(24,55,33,.08);
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.choice:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(24,55,33,.13);filter:none}
+.print-choice{background:linear-gradient(145deg,#b4dfbd 0%,#91cda0 100%);color:#183323}
+.print-choice:hover,.print-choice:focus-visible{background:linear-gradient(145deg,#bde5c5,#9bd4a8)}
+.digital-choice{background:linear-gradient(145deg,#203a2a 0%,#13261b 100%);color:#fff}
+.digital-choice:hover,.digital-choice:focus-visible{background:linear-gradient(145deg,#2d5038,#1a3022)}
+.choice-kicker{font-size:10px;letter-spacing:2.2px;opacity:.82}
+.choice-title{letter-spacing:-2.2px}
+.choice-desc{line-height:1.75;max-width:390px}
+.choice-action{font-size:10px;letter-spacing:1.6px;padding-top:19px;margin-top:28px}
+.choice-action b{font-size:25px}
+.print-art{border-radius:3px;box-shadow:18px 18px 0 rgba(30,78,43,.13),0 24px 55px rgba(31,69,40,.12)}
+.digital-art i{border-radius:5px;box-shadow:0 18px 44px #0002}
+.digital-art b{border-radius:12px;box-shadow:0 12px 26px #0003}
+.landing-foot{color:#829087}
+
+/* Print workspace: clearer navigation and balanced detail surface */
+.print-workspace{grid-template-columns:270px minmax(0,1fr);border:1px solid #dce8de;border-radius:12px;box-shadow:0 12px 40px rgba(28,64,39,.055)}
+.print-sidebar{padding:24px 17px;background:#f5f9f6}
+.print-search-input{border-radius:7px;height:44px}
+.print-count{font-size:11px;letter-spacing:.2px}
+.print-publication-list{gap:4px}
+.print-publication-button{border:1px solid transparent;border-radius:6px;padding:10px 12px;transition:background .16s,border-color .16s,color .16s}
+.print-publication-button:hover{background:#e7f2e9;border-color:#d6e7d9}
+.print-publication-button.is-selected{background:#1d6338;border-color:#1d6338;box-shadow:0 3px 9px rgba(29,99,56,.15)}
+.print-main{padding-inline:clamp(26px,3.2vw,56px)}
+.print-main-header h1{letter-spacing:-1.5px}
+.print-format-control{width:min(100%,480px)}
+.print-format-control select{border-radius:7px}
+.print-format-layout{gap:clamp(22px,2.2vw,38px)}
+.print-measure-panel{border-radius:10px}
+.print-measure-row{transition:background .18s ease}
+.print-measure-row:hover{background:#f5faf6}
+.print-diagram{border-radius:12px}
+
+/* Digital page: simplify the category and asset hierarchy */
+#digitalPage{background:linear-gradient(145deg,#1b2d21 0%,#15251b 100%)!important}
+#digitalPage .page-intro h1{letter-spacing:-1.5px}
+#digitalPage .page-intro p{color:#d0ddd2}
+#digitalPage .digital-categories .accordion-item{border-radius:9px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+#digitalPage .digital-categories>.accordion-item>.accordion-trigger{padding:18px 20px}
+#digitalPage .digital-format{border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+#digitalPage .digital-format>.accordion-trigger{transition:background .16s ease}
+#digitalPage .digital-format>.accordion-trigger:hover{background:#e4f1e7}
+#digitalPage .digital-copy{line-height:1.75}
+#digitalPage .digital-note{border-radius:7px}
+
+/* Accessible and consistent focus states */
+:where(button,a,input,select,[tabindex="0"]):focus-visible{outline:3px solid #4c9a61;outline-offset:3px}
+@media(max-width:900px){
+  .split{gap:10px}
+  .choice{padding:24px}
+}
+@media(max-width:650px){
+  .split{gap:9px}
+  .choice{border-radius:9px;padding:18px}
+  .landing-heading{padding-inline:12px}
+  .print-workspace{grid-template-columns:1fr}
+  .print-sidebar{border-right:0;border-bottom:1px solid #dce7de;max-height:300px}
+  .print-publication-list{max-height:175px}
+  .print-main{padding:22px 16px 38px}
+}
